@@ -1,8 +1,16 @@
 pipeline {
     agent any
+    
+    tools {
+        // This MUST match the name you configured in 
+        // Manage Jenkins -> Tools -> Maven Installations
+        maven 'Maven3' 
+    }
+
     options {
         skipStagesAfterUnstable()
     }
+
     stages {
         stage('Build') {
             steps {
@@ -21,6 +29,7 @@ pipeline {
         }
         stage('Deliver') { 
             steps {
+                // Ensure this script has executable permissions in your repo!
                 sh './jenkins/scripts/deliver.sh' 
             }
         }
